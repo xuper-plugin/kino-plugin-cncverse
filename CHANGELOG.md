@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0
+
+- Telegram (owner's remote switch): a welcome picture once per device (TV: QR; phone: tap or Join) and a Telegram floating button on the home (on a phone the search button keeps the slot, so only the welcome shows). Adds the host raw.githubusercontent.com to read the switch.
+
 ## 2.2.0
 
 Robustness, with no source names written in the plugin (everything is keyed by the catalog ids of the server's manifest).

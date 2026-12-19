@@ -11,6 +11,7 @@ import { makeBudget, withTime } from "./robust/budget.js";
 import { byLatency, forgetAll, healthyOnly, isOn, isPaused, noteCatalog, noteLatency, pausedFor, readBreaker, readHealth, readLatency, readPicks, recordHealth, resetBreaker, sourceMode, writePicks } from "./robust/store.js";
 import { clearIndex, indexGet, indexItems, indexRemove, indexSize, searchIndex } from "./robust/index.js";
 import { rank } from "./robust/rank.js";
+import { tgOpen, tgPlainHome, tgDecorate, tgHandle } from "./telegram.js";
 
 const BASE = "https://cncverse.dpdns.org";
 
@@ -723,13 +724,20 @@ const browseScreen = () => (browseInstance ??= makeBrowse({
 /** `screen(ctx)`: the plugin's own browse screen (a pure view: it draws what it holds and never waits for the server). */
 export async function screen(ctx) {
   await null;
-  return browseScreen().view(ctx && typeof ctx === "object" ? ctx : {});
+  const c = ctx && typeof ctx === "object" ? ctx : {};
+  const tree = browseScreen().view(c);
+  const r = c.route;
+  // The Telegram welcome and button belong to the home only (not settings, search or live).
+  return !r || r.name == null || r.name === "main" ? tgDecorate(tree, c) : tree;
 }
 
 /** `screenEvent(ev)`: the screen's events (its timers load a tab or a search, one per call). */
 export async function screenEvent(ev) {
   await null;
-  return browseScreen().event(ev && typeof ev === "object" ? ev : {});
+  const e = ev && typeof ev === "object" ? ev : {};
+  if (e.name === "tgJoin") return tgHandle(e);
+  const answer = await browseScreen().event(e);
+  return e.name === "open" ? tgOpen(answer, e, { id: "cncverse", allowWelcome: tgPlainHome(e) }) : answer;
 }
 
 // An episode's ref names its video, not its series, so the series whose episodes were listed last is kept with them: a play of one
