@@ -1,7 +1,7 @@
 {
   "id": "cncverse",
   "name": "CNCVerse",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "apiVersion": 19,
   "entry": "plugin.js",
   "description": "Puente al servidor CNCVerse (protocolo de Stremio): el servidor mantiene catálogos y fuentes, Kino solo los muestra. Elige tus catálogos, busca al instante y las fuentes que fallan se pausan solas.",

@@ -35,7 +35,7 @@ test("the manifest reaches the switch's host", () => assert.ok(manifest.hosts.in
 const NEW_TITLE = "Vas a salir al grupo de Telegram oficial de Kino";
 const seen = () => JSON.parse(globalThis.kino.storage.get("tgSeen") || "null");
 
-test("TV: switch on draws the welcome in place of the home (no pop-up); Continuar then gives the home with the Telegram button", async () => {
+test("TV: switch on draws the welcome in place of the home (no pop-up); Continuar then gives the home, with no Telegram button", async () => {
   const p = await setup();
   const a = await open(p, "tv");
   assert.ok(a.state.tg.welcome && !hasUi(a));
@@ -49,8 +49,7 @@ test("TV: switch on draws the welcome in place of the home (no pop-up); Continua
   assert.equal(seen().v, 1);
   const home = await drawn(p, c.state, "tv");
   assert.ok(!welcome(home));
-  assert.equal(fab(home).key, "tgFab");
-  assert.deepEqual(fab(home).onPressed, { go: { url: { href: TG, title: NEW_TITLE } } });
+  assert.equal(fab(home), undefined, "no floating button on a TV");
   assert.deepEqual(clean(home), []);
   assert.ok(!(await open(p, "tv")).state.tg.welcome, "never again on this device");
 });
