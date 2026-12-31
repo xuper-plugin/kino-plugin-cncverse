@@ -16,7 +16,7 @@ SDK moves on, or when the server leaves the Stremio protocol.
 
 ## Install
 
-In Kino: Ajustes ▸ Plugins ▸ Agregar ▸ type `xuper-plugin/kino-plugin-cncverse`.
+In Kino: **Plugins ▸ Agregar plugins ▸ +** (on a TV, **Ajustes ▸ Plugins ▸ +**), then type `xuper-plugin/kino-plugin-cncverse`.
 Kino shows the consent sheet (it reaches `cncverse.dpdns.org`, plays video from any server the catalog
 points to, and shares error reports with Kino) before anything is installed.
 
